@@ -302,6 +302,18 @@ a.panel:hover { transform: translateY(-4px); border-color: var(--accent); backgr
 .tile strong { margin-bottom: 0.5rem; color: var(--text); font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
 .tile em { margin-top: auto; padding-top: 1rem; color: var(--accent); font-style: normal; font-weight: 600; }
 
+/* Fray page */
+.code {
+  margin: 0 0 1.25rem;
+  padding: 1.1rem 1.35rem;
+  overflow-x: auto;
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 1rem;
+}
+.code code { color: var(--accent); }
+.fine { margin: 0 0 1.5rem; color: var(--muted); font-size: 0.9rem; }
+.fine code { color: var(--accent); font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; }
+
 /* Footer */
 footer { border-top: 1px solid var(--line); }
 footer .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
