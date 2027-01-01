@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 import { Cursor } from './cursor';
+import videos from './videos.json';
 
 const images = {
   hero: new URL('../3.png', import.meta.url).href,
@@ -28,16 +29,6 @@ const topics = [
   'Real-world breaches',
   'Red team tools',
   'Detection and hardening'
-];
-
-// Newest first. Add a video here after it goes public.
-const videos = [
-  ['IPfyoKeGBxk', 'AI Security', 'How Attackers Steal an AI Model (and How to Stop Them)'],
-  ['fhL8K2vrOcg', 'Windows', 'How Attackers Steal a Windows Login Without the Password'],
-  ['P8RjFLw8HUE', 'Privacy', "Claude Desktop's Hidden Device Check, Explained"],
-  ['fb0HEGNYiS8', 'Breach Breakdown', 'How 6 Indian Banks Got Hacked in 12 Days'],
-  ['Erv4-UYG5sU', 'Red Team Tools', 'Penelope: the netcat upgrade red teamers love (and how to catch it)'],
-  ['1AZFlgnEWtw', 'AI + Active Directory', 'AI Just Hacked a Windows Domain in Plain English']
 ];
 
 const brandCards = [
@@ -196,11 +187,10 @@ function App() {
               <h2>Latest videos</h2>
             </div>
             <div className="video-grid">
-              {videos.map(([id, topic, title]) => (
+              {videos.map(({ id, title }) => (
                 <a className="video panel" key={id} href={`https://youtu.be/${id}`} {...external}>
                   <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="270" />
                   <div>
-                    <span>{topic}</span>
                     <h3>{title}</h3>
                   </div>
                 </a>
