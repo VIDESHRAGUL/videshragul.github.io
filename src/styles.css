@@ -805,6 +805,22 @@ footer p {
 }
 
 @media (max-width: 1100px) {
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 1.4rem;
+  }
+
+  .nav-links a {
+    white-space: nowrap;
+  }
+
+  .brand-tiles {
+    grid-template-columns: 1fr;
+  }
+
   .navbar,
   section,
   .hero,
