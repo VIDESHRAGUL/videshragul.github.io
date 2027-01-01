@@ -6,7 +6,7 @@ const images = {
   hero: new URL('../3.png', import.meta.url).href,
   portrait: new URL('../8.png', import.meta.url).href,
   profileFocus: new URL('../profile-focus.jpg', import.meta.url).href,
-  htbProfile: new URL('../htb-profile.jpg', import.meta.url).href,
+  brandArt: new URL('../htb-profile.jpg', import.meta.url).href,
   contactArt: new URL('../contact-art.png', import.meta.url).href
 };
 
@@ -28,8 +28,8 @@ const profile = {
 const stats = [
   ['CEH', 'Certified Ethical Hacker'],
   ['CRTP', 'Certified Red Team Professional'],
-  ['Frey', 'League of Legends'],
-  ['SEA', 'Riot Region']
+  ['AD', 'Active Directory Security'],
+  ['Frey × Fray', 'Cybersecurity Channel']
 ];
 
 const experiences = [
@@ -80,24 +80,34 @@ const knowledge = [
   'CTF and lab-based practice'
 ];
 
-const interests = [
+const brandCards = [
   {
-    label: 'Gaming Identity',
-    title: 'Frey #036',
-    body:
-      'League of Legends is part of my personal identity online. I play on the SEA region under Frey #036, and I like the same things in games that pull me toward security work: decision-making, reading patterns, adapting quickly, and improving through repeated practice.'
+    label: 'YouTube',
+    title: '@FreyXFray',
+    body: 'The home base. Full animated explainers that break down one attack at a time, in plain English.',
+    link: 'https://www.youtube.com/@FreyXFray',
+    cta: 'Watch the channel'
   },
   {
-    label: 'Security Practice',
-    title: 'Labs and CTFs',
-    body:
-      'I use platforms like Hack The Box and TryHackMe to keep my security fundamentals active. The focus is not just points, but building a cleaner workflow for enumeration, exploitation, privilege escalation, and reporting.'
+    label: 'X / Twitter',
+    title: '@FreyxFray',
+    body: 'Red team and Active Directory security: visual attack flows, short threads, and quick detection tips.',
+    link: 'https://x.com/FreyxFray',
+    cta: 'Follow on X'
   },
   {
-    label: 'Mindset',
-    title: 'Learning by Playing',
-    body:
-      'I enjoy games because they reward patience, timing, and strategy. That same mindset carries into cybersecurity, where every environment has rules, weak points, and paths that only become clear after careful observation.'
+    label: 'Instagram',
+    title: '@fr3yviw0r1d',
+    body: 'Short vertical videos and carousels made from the main explainers.',
+    link: 'https://www.instagram.com/fr3yviw0r1d/',
+    cta: 'See the reels'
+  },
+  {
+    label: 'Start Here',
+    title: 'BadSuccessor',
+    body: 'How one Active Directory permission can lead to full Domain Admin, explained with animation.',
+    link: 'https://youtu.be/SvRz7Lmu1HE',
+    cta: 'Watch the video'
   }
 ];
 
@@ -189,7 +199,7 @@ function App() {
         </button>
         <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
           <a href="#profile" onClick={closeMenu}>Profile</a>
-          <a href="#identity" onClick={closeMenu}>Identity</a>
+          <a href="#brand" onClick={closeMenu}>Frey × Fray</a>
           <a href="#experience" onClick={closeMenu}>Experience</a>
           <a href="#certifications" onClick={closeMenu}>Certifications</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
@@ -267,30 +277,31 @@ function App() {
           </div>
         </section>
 
-        <section id="identity" className="htb-section">
+        <section id="brand" className="brand-section">
           <div className="section-copy reveal">
-            <div className="section-label">Identity</div>
-            <h2>Frey is the handle I use across games, labs, and security practice.</h2>
+            <div className="section-label">My Brand</div>
+            <h2>Frey × Fray</h2>
             <p>
-              I like gaming, competitive practice, and cybersecurity for the same reason: each one rewards focus, pattern recognition, and consistent improvement. My online identity keeps that side of me connected to the professional work I do in security.
+              Cybersecurity, animated and explained simply. Each video breaks down an attack: how it works, and how to defend against it. Made to be beginner-friendly.
             </p>
           </div>
-          <div className="htb-grid">
-            <article className="htb-card reveal">
-              <img className="motion-media" src={images.htbProfile} alt="Frey identity artwork" />
-              <div className="htb-overlay">
-                <span>League of Legends</span>
-                <h3>Frey #036</h3>
-                <p>SEA region / games, strategy, and steady improvement.</p>
+          <div className="brand-grid">
+            <article className="brand-card reveal">
+              <img className="motion-media" src={images.brandArt} alt="Fisheye Placebo artwork by yuumei" />
+              <div className="brand-overlay">
+                <span>Cybersecurity Channel</span>
+                <h3>Frey × Fray</h3>
+                <p>Learn the attack. Learn the defence.</p>
               </div>
             </article>
-            <div className="htb-metrics reveal reveal-delay-1">
-              {interests.map((item) => (
-                <div className="htb-metric interest-card" key={item.title}>
+            <div className="brand-tiles reveal reveal-delay-1">
+              {brandCards.map((item) => (
+                <a className="brand-tile" key={item.label} href={item.link} target="_blank" rel="noreferrer">
                   <span>{item.label}</span>
                   <strong>{item.title}</strong>
                   <p>{item.body}</p>
-                </div>
+                  <em>{item.cta}</em>
+                </a>
               ))}
             </div>
           </div>
@@ -369,6 +380,10 @@ function App() {
         <div>
           <strong>VIDESH <span>RAGUL</span></strong>
           <p>{profile.role} / CEH / CRTP / Hack The Box Player</p>
+          <p className="art-credit">
+            Artwork from <em>Fisheye Placebo</em> by{' '}
+            <a href="https://www.deviantart.com/yuumei" target="_blank" rel="noreferrer">yuumei</a>. All rights belong to the artist. Thank you for the incredible art. This site is not affiliated with or endorsed by yuumei.
+          </p>
         </div>
         <div className="footer-links">
           <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
